@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>BookEase</title>
+</head>
+<body>
+
+  <h2>Réserver un rendez-vous</h2>
+
+  <form id="bookingForm">
+    <input type="text" id="name" placeholder="Nom" required><br><br>
+    <input type="email" id="email" placeholder="Email" required><br><br>
+    <input type="date" id="date" required><br><br>
+    <button type="submit">Réserver</button>
+  </form>
+
+  <p id="message"></p>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDs6RDCWq5u6hJWAuykCbu5UINC-hXlNoU",
+      authDomain: "bokeease.firebaseapp.com",
+      projectId: "bokeease",
+      storageBucket: "bokeease.firebasestorage.app",
+      messagingSenderId: "334073410492",
+      appId: "1:334073410492:web:84719638d6e12bcb46f1b9",
+      measurementId: "G-XSMB71R6HC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("bookingForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const date = document.getElementById("date").value;
+
+      try {
+        await addDoc(collection(db, "bookings"), {
+          name: name,
+          email: email,
+          date: date,
+          createdAt: new Date()
+        });
+
+        document.getElementById("message").innerText = "Rendez-vous enregistré ✅";
+        form.reset();
+      } catch (error) {
+        document.getElementById("message").innerText = "Erreur ❌";
+        console.error(error);
+      }
+    });
+  </script>
+
+</body>
+</html>
